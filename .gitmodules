@@ -1,0 +1,3 @@
+[submodule "CUI"]
+	path = third_party/cui
+	url = https://github.com/yappologistic/CUI.git
