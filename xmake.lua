@@ -1,6 +1,6 @@
 -- usb-viewer: a USB topology and descriptor inspector whose UI is drawn by CUI.
 --
--- CUI is a git submodule at third_party/cui (pinned to v1.5.0) and is built here as
+-- CUI is a git submodule at third_party/cui (pinned to v1.6.0) and is built here as
 -- a normal static xmake target; libusb still comes from xmake-repo.
 
 add_rules("mode.debug", "mode.release")
@@ -52,7 +52,8 @@ target("cui")
               path.join(CUI_DIR, "src/platform/cui_dialogs.c"))
 
     if is_plat("windows") then
-        add_files(path.join(CUI_DIR, "src/platform/cui_app_win32.c"))
+        add_files(path.join(CUI_DIR, "src/platform/cui_app_win32.c"),
+                  path.join(CUI_DIR, "src/platform/cui_win32_composition.c"))
     elseif is_plat("macosx") then
         add_files(path.join(CUI_DIR, "src/platform/cui_app_cocoa.m"), {cxflags = "-fobjc-arc"})
     else

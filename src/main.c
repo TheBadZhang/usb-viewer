@@ -982,15 +982,7 @@ static void apply_language(usb_viewer *v, int lang) {
 }
 
 static void draw_header(cui_ctx *ui, usb_viewer *v) {
-    cui_row(ui, .width = CUI_FILL, .pad_x = 18, .pad_y = 10, .gap = 10,
-            .align = CUI_ALIGN_CENTER, .bg = CUI_COLOR_SURFACE,
-            .border = 1, .border_color = CUI_COLOR_BORDER) {
-        cui_box(ui, .width = CUI_PX(30), .height = CUI_PX(30), .radius = 8,
-                .bg = CUI_COLOR_FOREGROUND, .dir = CUI_STACK,
-                .align = CUI_ALIGN_CENTER, .justify = CUI_JUSTIFY_CENTER) {
-            cui_icon(ui, CUI_ICON_CPU, 16, CUI_COLOR_BACKGROUND);
-        }
-        cui_text(ui, "USB View", .font = CUI_FONT_MEDIUM, .size = 15, .nowrap = true);
+    cui_title_bar(ui, "title", .icon = CUI_ICON_CPU, .title = tr("USB View", "USB 视图")) {
         cui_badge(ui, "CUI " CUI_VERSION_STRING, .size = CUI_SIZE_SM, .tone = CUI_TONE_ACCENT);
         cui_badge(ui, tr("xmake package", "xmake 包"), .size = CUI_SIZE_SM, .tone = CUI_TONE_NEUTRAL);
 
@@ -1712,6 +1704,7 @@ int main(void) {
         .theme = CUI_THEME_LIGHT,
         .accent = CUI_ACCENT_BLUE,
         .follow_system_theme = true,
+        .custom_title_bar = true,
     });
     if (!app) {
         uv_model_shutdown(&g_viewer.model);

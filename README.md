@@ -18,7 +18,7 @@ light and dark themes.
 | `src/main.c` | The CUI interface: topology tree, descriptor tree, detail panes, JSON view, theme and language handling. |
 | `src/usb_model.c`, `src/usb_model.h` | libusb enumeration, hotplug-stable device identities, BOS/hub parsing and JSON reports. |
 | `src/usb_ids.c`, `src/usb_ids.h` | usb.ids vendor and product names, with a small built-in table as fallback. |
-| `third_party/cui` | CUI v1.5.0 as a git submodule; xmake compiles it as the static `cui` target. |
+| `third_party/cui` | CUI v1.6.0 as a git submodule; xmake compiles it as the static `cui` target. |
 | `assets/usb-viewer.ico`, `usb-viewer.rc` | Windows window icon. |
 | `xmake.lua` | The build script for CUI and the app. |
 
