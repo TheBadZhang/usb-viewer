@@ -1634,7 +1634,8 @@ static void draw_status(cui_ctx *ui, usb_viewer *v) {
 /* frame and main                                                           */
 /* ------------------------------------------------------------------------ */
 
-static void frame(cui_ctx *ui, usb_viewer *v) {
+static void frame(cui_ctx *ui, void *user) {
+    usb_viewer *v = user;
     double now = cui_time(ui);
 
     static bool fonts_loaded = false;
@@ -1712,6 +1713,9 @@ int main(void) {
     }
     g_viewer.app = app;
 
+    /* The loop builds its own frames, so hand CUI the same function for the
+     * live frames it draws while the user drags the window's edge. */
+    cui_app_set_live_frame(app, frame, &g_viewer);
     while (cui_app_frame(app)) frame(cui_app_ui(app), &g_viewer);
 
     uv_model_shutdown(&g_viewer.model);
